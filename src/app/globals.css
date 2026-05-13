@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000028;
+  --foreground: #ffffff;
+  --primary: #00ffcc;
+  --primary-hover: #00e6b8;
+  --secondary: #00004d;
+  --accent: #00ffcc;
+  --surface: rgba(0, 0, 64, 0.7);
+  --border: rgba(0, 255, 204, 0.2);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-surface: var(--surface);
+  --color-border-accent: var(--border);
+  
+  --font-sans: "Inter", var(--font-geist-sans);
+  --font-display: "Outfit", var(--font-geist-sans);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground overflow-x-hidden;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply backdrop-blur-xl bg-surface border border-border-accent;
+  }
+  
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-white to-primary;
+  }
+
+  .industrial-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(0, 245, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 245, 255, 0.05) 1px, transparent 1px);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #000816;
+}
+::-webkit-scrollbar-thumb {
+  background: #002d4a;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00f5ff;
+}
+
